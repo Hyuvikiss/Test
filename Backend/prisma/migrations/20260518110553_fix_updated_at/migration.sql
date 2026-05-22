@@ -1,0 +1,9 @@
+ALTER TABLE "Dish"
+ALTER COLUMN "updatedAt" SET DEFAULT NOW();
+
+UPDATE "Dish"
+SET "updatedAt" = NOW()
+WHERE "updatedAt" IS NULL;
+
+ALTER TABLE "Dish"
+ALTER COLUMN "updatedAt" SET NOT NULL;

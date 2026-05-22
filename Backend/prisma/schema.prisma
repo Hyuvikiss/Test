@@ -1,0 +1,94 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  photos      String?
+  calories    Float
+  protein     Float
+  fat         Float
+  carbs       Float
+
+  category    ProductCategory
+  cookingType CookingType
+  composition String?
+
+  vegan       Boolean @default(false)
+  glutenFree  Boolean @default(false)
+  sugarFree   Boolean @default(false)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime?
+
+  dishLinks   DishProduct[]
+}
+
+model Dish {
+  id        String @id @default(uuid())
+  name      String
+  photos    String?
+
+  calories  Float
+  protein   Float
+  fat       Float
+  carbs     Float
+
+  portionSize Float
+
+  category DishCategory
+
+  vegan      Boolean @default(false)
+  glutenFree Boolean @default(false)
+  sugarFree  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime?
+
+  products DishProduct[]
+}
+
+model DishProduct {
+  dishId    String
+  productId String
+  grams     Float
+
+  dish    Dish    @relation(fields: [dishId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@id([dishId, productId])
+}
+
+enum ProductCategory {
+  FROZEN
+  MEAT
+  VEGETABLES
+  GREENS
+  SPICES
+  GRAINS
+  CANNED
+  LIQUID
+  SWEETS
+}
+
+enum CookingType {
+  READY
+  SEMI
+  NEEDS_COOKING
+}
+
+enum DishCategory {
+  DESSERT
+  FIRST
+  SECOND
+  DRINK
+  SALAD
+  SOUP
+  SNACK
+}
